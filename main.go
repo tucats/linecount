@@ -28,8 +28,8 @@ var commentForKind = map[string]string{
 
 var ignoreKinds = map[string]bool{
 	"DS_Store":                 true,
-	"db-wal": 		    true,
-	"db-shm":		    true,
+	"db-wal":                   true,
+	"db-shm":                   true,
 	"exe":                      true,
 	"db":                       true,
 	"png":                      true,
@@ -167,13 +167,17 @@ func main() {
 	for index := 1; index < len(os.Args); index++ {
 		arg := os.Args[index]
 
-		if arg == "-h" {
+		switch arg {
+		case "-h":
 			ignoreHiddenDirectories = false
-		} else if arg == "-v" {
+
+		case "-v":
 			verbose = true
-		} else if arg == "-c" {
+
+		case "-c":
 			ignoreComments = false
-		} else {
+
+		default:
 			pathList = append(pathList, arg)
 		}
 	}
@@ -204,7 +208,7 @@ func main() {
 		fmt.Printf("%-16s   %7s   %s\n", "Extension", "Lines", "Files")
 
 		for _, k := range extensions {
-			fmt.Printf("%-10s   %7d   %5d\n", k, LineCount[k], FileCount[k])
+			fmt.Printf("%-16s   %7d   %5d\n", k, LineCount[k], FileCount[k])
 		}
 
 		if verbose && ignoreComments && commentCount > 0 {
