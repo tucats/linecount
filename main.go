@@ -28,6 +28,8 @@ var commentForKind = map[string]string{
 
 var ignoreKinds = map[string]bool{
 	"DS_Store":                 true,
+	"db-wal": 		    true,
+	"db-shm":		    true,
 	"exe":                      true,
 	"db":                       true,
 	"png":                      true,
@@ -199,7 +201,7 @@ func main() {
 			fmt.Println()
 		}
 
-		fmt.Printf("%-10s   %7s   %s\n", "Extension", "Lines", "Files")
+		fmt.Printf("%-16s   %7s   %s\n", "Extension", "Lines", "Files")
 
 		for _, k := range extensions {
 			fmt.Printf("%-10s   %7d   %5d\n", k, LineCount[k], FileCount[k])
